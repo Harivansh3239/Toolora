@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Case Converter | Toolora</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .tool-box {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #111827;
+            border: 1px solid #29334a;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        textarea {
+            width: 95%;
+            height: 180px;
+            padding: 15px;
+            background: #1e293b;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 8px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Toolora</h1>
+    <a href="text-tools.html">← Back to Text Tools</a>
+</header>
+
+<div class="tool-box">
+    <h1>Text Case Converter</h1>
+    <p>Convert your text into different cases.</p>
+
+    <textarea id="textInput" placeholder="Enter your text here..."></textarea>
+
+    <br>
+
+    <button onclick="convert('upper')">UPPERCASE</button>
+    <button onclick="convert('lower')">lowercase</button>
+    <button onclick="convert('title')">Title Case</button>
+    <button onclick="convert('sentence')">Sentence case</button>
+    <button onclick="copyText()">Copy Text</button>
+    <button onclick="clearText()">Clear</button>
+</div>
+
+<script>
+const input = document.getElementById("textInput");
+
+function convert(type) {
+    let text = input.value;
+
+    if (type === "upper") {
+        text = text.toUpperCase();
+    } else if (type === "lower") {
+        text = text.toLowerCase();
+    } else if (type === "title") {
+        text = text.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    } else if (type === "sentence") {
+        text = text.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,
+            c => c.toUpperCase());
+    }
+
+    input.value = text;
+}
+
+async function copyText() {
+    try {
+        await navigator.clipboard.writeText(input.value);
+        alert("Text copied!");
+    } catch {
+        alert("Copy not available. Please copy manually.");
+    }
+}
+
+function clearText() {
+    input.value = "";
+}
+</script>
+
+</body>
+</html>

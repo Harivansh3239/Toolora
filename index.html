@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolora - Free Online Tools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">Toolora<span>.</span></div>
+        <nav>
+<a href="#home">Home</a>
+<a href="pages/pdf-tools.html">PDF Tools</a>
+<a href="pages/image-tools.html">Image Tools</a>
+<a href="pages/text-tools.html">Text Tools</a>
+<a href="pages/other-tools.html">Other Tools</a>
+        </nav>
+        <button class="header-btn">Explore Tools</button>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="badge">✦ YOUR ALL-IN-ONE TOOLKIT</div>
+        <h1>Everything you need.<br><span>One simple platform.</span></h1>
+        <p>Powerful PDF, Image and Text tools. Fast, free and easy to use.</p>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search for a tool...">
+            <button>Search</button>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="section-heading">
+            <h2>Explore Our Tools</h2>
+            <p>Everything you need to get things done.</p>
+        </div>
+
+        <div class="tool-grid">
+
+            <div class="tool-card" id="pdf">
+                <div class="icon">📄</div>
+                <h3>PDF Tools</h3>
+                <p>Manage, convert and organise your PDF files.</p>
+               <a href="pages/pdf-tools.html">Explore PDF Tools →</a>
+            </div>
+
+            <div class="tool-card" id="image">
+                <div class="icon">🖼️</div>
+                <h3>Image Tools</h3>
+                <p>Compress, resize and convert your images.</p>
+               <a href="pages/image-tools.html">Explore Image Tools →</a>
+            </div>
+
+            <div class="tool-card" id="text">
+                <div class="icon">✍️</div>
+                <h3>Text Tools</h3>
+                <p>Edit, format and transform your text easily.</p>
+                <a href="pages/text-tools.html">Explore Text Tools →</a>
+            </div>
+<div class="tool-card" id="other">
+    <div class="icon">🔳</div>
+    <h3>Other Tools</h3>
+    <p>Explore more useful online tools.</p>
+    <a href="pages/other-tools.html">Explore Other Tools →</a>
+</div>
+        </div>
+    </section>
+
+<section class="word-counter">
+    <div class="section-heading">
+        <h2>Free Word Counter</h2>
+        <p>Count words and characters instantly.</p>
+    </div>
+
+    <div class="counter-box">
+        <textarea id="textInput" placeholder="Start typing here..."></textarea>
+
+        <div class="counter-stats">
+            <div><h3 id="words">0</h3><p>Words</p></div>
+            <div><h3 id="characters">0</h3><p>Characters</p></div>
+            <div><h3 id="noSpaces">0</h3><p>Without Spaces</p></div>
+            <div><h3 id="sentences">0</h3><p>Sentences</p></div>
+        </div>
+
+        <button id="clearText">Clear Text</button>
+    </div>
+</section>
+<!-- PDF MERGER -->
+
+<section class="pdf-merger">
+    <div class="section-heading">
+        <h2>Free PDF Merger</h2>
+        <p>Combine multiple PDF files into one document.</p>
+    </div>
+
+    <div class="merger-box">
+        <input type="file" id="pdfFiles" accept=".pdf" multiple>
+
+        <p id="fileMessage">Select two or more PDF files.</p>
+
+        <button id="mergePDF">Merge PDFs</button>
+
+        <p id="mergeStatus"></p>
+    </div>
+</section>
+  <!-- PDF SPLITTER -->
+
+<section class="pdf-splitter">
+    <div class="section-heading">
+        <h2>Free PDF Splitter</h2>
+        <p>Extract selected pages from your PDF.</p>
+    </div>
+
+    <div class="splitter-box">
+        <input type="file" id="splitPDFFile" accept=".pdf">
+
+        <input
+            type="text"
+            id="pageRange"
+            placeholder="Pages (e.g. 1, 3-5)"
+        >
+
+        <button id="splitPDF">Split PDF</button>
+
+        <p id="splitStatus"></p>
+    </div>
+</section>
+<!-- IMAGE RESIZER -->
+
+<section class="image-resizer">
+    <div class="section-heading">
+        <h2>Free Image Resizer</h2>
+        <p>Resize your images in seconds.</p>
+    </div>
+
+    <div class="resizer-box">
+
+        <input
+            type="file"
+            id="imageFile"
+            accept="image/png, image/jpeg, image/webp"
+        >
+
+        <div class="resize-inputs">
+            <input type="number" id="imageWidth" placeholder="Width (px)">
+            <input type="number" id="imageHeight" placeholder="Height (px)">
+        </div>
+
+        <button id="resizeImage">Resize Image</button>
+
+        <p id="resizeStatus"></p>
+
+        <a id="downloadImage" style="display:none;">Download Resized Image</a>
+
+    </div>
+</section>
+<!-- IMAGE COMPRESSOR -->
+
+<section class="image-compressor">
+    <div class="section-heading">
+        <h2>Free Image Compressor</h2>
+        <p>Reduce image size without unnecessary quality loss.</p>
+    </div>
+
+    <div class="compressor-box">
+
+        <input
+            type="file"
+            id="compressFile"
+            accept="image/jpeg, image/png, image/webp"
+        >
+
+        <label for="compressQuality">Image Quality</label>
+
+        <input
+            type="range"
+            id="compressQuality"
+            min="10"
+            max="100"
+            value="75"
+        >
+
+        <p id="qualityValue">75%</p>
+
+        <button id="compressImage">Compress Image</button>
+
+        <p id="compressStatus"></p>
+
+        <a id="downloadCompressed" style="display:none;">
+            Download Compressed Image
+        </a>
+
+    </div>
+</section>
+<!-- TEXT CASE CONVERTER -->
+
+<section class="text-converter">
+    <div class="section-heading">
+        <h2>Free Text Case Converter</h2>
+        <p>Change your text into different formats instantly.</p>
+    </div>
+
+    <div class="converter-box">
+
+        <textarea id="caseInput" placeholder="Enter your text here..."></textarea>
+
+        <div class="case-buttons">
+            <button id="uppercase">UPPERCASE</button>
+            <button id="lowercase">lowercase</button>
+            <button id="titlecase">Title Case</button>
+            <button id="sentencecase">Sentence Case</button>
+        </div>
+
+        <button id="copyText">Copy Text</button>
+
+        <p id="caseStatus"></p>
+
+    </div>
+</section>
+<!-- QR CODE GENERATOR -->
+
+<section class="qr-generator">
+    <div class="section-heading">
+        <h2>Free QR Code Generator</h2>
+        <p>Create QR codes for text and website links instantly.</p>
+    </div>
+
+    <div class="qr-box">
+
+        <input
+            type="text"
+            id="qrInput"
+            placeholder="Enter text or website URL..."
+        >
+
+        <button id="generateQR">Generate QR Code</button>
+
+        <div id="qrResult"></div>
+
+        <button id="downloadQR" style="display:none;">
+            Download QR Code
+        </button>
+
+        <p id="qrStatus"></p>
+
+    </div>
+</section>
+<footer>
+        <h3>Toolora<span>.</span></h3>
+        <p>Simple tools. Powerful results.</p>
+        <p>© 2026 Toolora. All rights reserved.</p>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+ <script src="script.js"></script>
+</body>
+</html>

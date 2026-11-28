@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor | Toolora</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .tool-box {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #111827;
+            border: 1px solid #29334a;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        input {
+            margin: 20px;
+            color: white;
+        }
+
+        button {
+            padding: 13px 25px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #status {
+            color: #c4b5fd;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Toolora</h1>
+    <a href="image-tools.html">← Back to Image Tools</a>
+</header>
+
+<div class="tool-box">
+    <h1>Image Compressor</h1>
+    <p>Reduce your image file size easily.</p>
+
+    <input type="file" id="imageFile" accept="image/*">
+
+    <br>
+
+    <label>Quality: <span id="qualityValue">70%</span></label>
+    <br>
+    <input type="range" id="quality" min="10" max="100" value="70">
+
+    <br>
+    <button id="compressBtn">Compress Image</button>
+
+    <p id="status"></p>
+</div>
+
+<script>
+const fileInput = document.getElementById("imageFile");
+const quality = document.getElementById("quality");
+const qualityValue = document.getElementById("qualityValue");
+const status = document.getElementById("status");
+
+quality.addEventListener("input", () => {
+    qualityValue.textContent = quality.value + "%";
+});
+
+document.getElementById("compressBtn").addEventListener("click", () => {
+    const file = fileInput.files[0];
+
+    if (!file || !file.type.startsWith("image/")) {
+        status.textContent = "Please select a valid image.";
+        return;
+    }
+
+    status.textContent = "Compressing image...";
+
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+
+    img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        canvas.getContext("2d").drawImage(img, 0, 0);
+
+        canvas.toBlob(blob => {
+            URL.revokeObjectURL(url);
+
+            if (!blob) {
+                status.textContent = "Compression failed.";
+                return;
+            }
+
+            const downloadUrl = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = downloadUrl;
+            link.download = "Toolora-Compressed.jpg";
+            link.click();
+
+            setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+
+            const oldSize = (file.size / 1024).toFixed(2);
+            const newSize = (blob.size / 1024).toFixed(2);
+
+            status.textContent =
+                `Original: ${oldSize} KB | Compressed: ${newSize} KB`;
+        }, "image/jpeg", Number(quality.value) / 100);
+    };
+
+    img.onerror = () => {
+        URL.revokeObjectURL(url);
+        status.textContent = "Could not load image.";
+    };
+
+    img.src = url;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor | Toolora</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .tool-box {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #111827;
+            border: 1px solid #29334a;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        input {
+            margin: 20px;
+            color: white;
+        }
+
+        button {
+            padding: 13px 25px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #status {
+            color: #c4b5fd;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Toolora</h1>
+    <a href="image-tools.html">← Back to Image Tools</a>
+</header>
+
+<div class="tool-box">
+    <h1>Image Compressor</h1>
+    <p>Reduce your image file size easily.</p>
+
+    <input type="file" id="imageFile" accept="image/*">
+
+    <br>
+
+    <label>Quality: <span id="qualityValue">70%</span></label>
+    <br>
+    <input type="range" id="quality" min="10" max="100" value="70">
+
+    <br>
+    <button id="compressBtn">Compress Image</button>
+
+    <p id="status"></p>
+</div>
+
+<script>
+const fileInput = document.getElementById("imageFile");
+const quality = document.getElementById("quality");
+const qualityValue = document.getElementById("qualityValue");
+const status = document.getElementById("status");
+
+quality.addEventListener("input", () => {
+    qualityValue.textContent = quality.value + "%";
+});
+
+document.getElementById("compressBtn").addEventListener("click", () => {
+    const file = fileInput.files[0];
+
+    if (!file || !file.type.startsWith("image/")) {
+        status.textContent = "Please select a valid image.";
+        return;
+    }
+
+    status.textContent = "Compressing image...";
+
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+
+    img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        canvas.getContext("2d").drawImage(img, 0, 0);
+
+        canvas.toBlob(blob => {
+            URL.revokeObjectURL(url);
+
+            if (!blob) {
+                status.textContent = "Compression failed.";
+                return;
+            }
+
+            const downloadUrl = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = downloadUrl;
+            link.download = "Toolora-Compressed.jpg";
+            link.click();
+
+            setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+
+            const oldSize = (file.size / 1024).toFixed(2);
+            const newSize = (blob.size / 1024).toFixed(2);
+
+            status.textContent =
+                `Original: ${oldSize} KB | Compressed: ${newSize} KB`;
+        }, "image/jpeg", Number(quality.value) / 100);
+    };
+
+    img.onerror = () => {
+        URL.revokeObjectURL(url);
+        status.textContent = "Could not load image.";
+    };
+
+    img.src = url;
+});
+</script>
+
+</body>
+</html>

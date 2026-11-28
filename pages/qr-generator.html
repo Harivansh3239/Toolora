@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator | Toolora</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .tool-box {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #111827;
+            border: 1px solid #29334a;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 14px;
+            margin: 20px 0;
+            background: #1e293b;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 13px 25px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #qrcode {
+            margin: 25px auto;
+            width: fit-content;
+            background: white;
+            padding: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Toolora</h1>
+    <a href="../index.html">← Home</a>
+</header>
+
+<div class="tool-box">
+    <h1>QR Code Generator</h1>
+    <p>Generate QR codes for links or text.</p>
+
+    <input type="text" id="qrText" placeholder="Enter text or URL">
+
+    <br>
+    <button id="generateBtn">Generate QR Code</button>
+    <button id="downloadBtn">Download QR</button>
+
+    <div id="qrcode"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+const qrBox = document.getElementById("qrcode");
+let qr;
+
+document.getElementById("generateBtn").addEventListener("click", () => {
+    const text = document.getElementById("qrText").value.trim();
+
+    if (!text) {
+        alert("Please enter some text or a URL.");
+        return;
+    }
+
+    qrBox.innerHTML = "";
+
+    qr = new QRCode(qrBox, {
+        text: text,
+        width: 200,
+        height: 200,
+        correctLevel: QRCode.CorrectLevel.H
+    });
+});
+
+document.getElementById("downloadBtn").addEventListener("click", () => {
+    const canvas = qrBox.querySelector("canvas");
+    const img = qrBox.querySelector("img");
+
+    if (!canvas && !img) {
+        alert("Generate a QR code first.");
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.download = "Toolora-QR.png";
+    link.href = canvas ? canvas.toDataURL("image/png") : img.src;
+    link.click();
+});
+</script>
+
+</body>
+</html> 

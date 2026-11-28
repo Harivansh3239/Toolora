@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter | Toolora</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .tool-box {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #111827;
+            border: 1px solid #29334a;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        textarea {
+            width: 95%;
+            height: 180px;
+            padding: 15px;
+            background: #1e293b;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 110px;
+        }
+
+        .stat h2 {
+            color: #a78bfa;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Toolora</h1>
+    <a href="text-tools.html">← Back to Text Tools</a>
+</header>
+
+<div class="tool-box">
+    <h1>Word Counter</h1>
+    <p>Count words, characters and sentences instantly.</p>
+
+    <textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
+
+    <div class="stats">
+        <div class="stat">
+            <h2 id="words">0</h2>
+            <p>Words</p>
+        </div>
+        <div class="stat">
+            <h2 id="characters">0</h2>
+            <p>Characters</p>
+        </div>
+        <div class="stat">
+            <h2 id="noSpaces">0</h2>
+            <p>Without Spaces</p>
+        </div>
+        <div class="stat">
+            <h2 id="sentences">0</h2>
+            <p>Sentences</p>
+        </div>
+    </div>
+
+    <button id="clearBtn">Clear Text</button>
+</div>
+
+<script>
+const input = document.getElementById("textInput");
+
+function countText() {
+    const text = input.value;
+
+    document.getElementById("words").textContent =
+        text.trim() ? text.trim().split(/\s+/).length : 0;
+
+    document.getElementById("characters").textContent = text.length;
+
+    document.getElementById("noSpaces").textContent =
+        text.replace(/\s/g, "").length;
+
+    document.getElementById("sentences").textContent =
+        text.trim() ? (text.match(/[.!?]+/g) || []).length : 0;
+}
+
+input.addEventListener("input", countText);
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+    input.value = "";
+    countText();
+});
+</script>
+
+</body>
+</html>

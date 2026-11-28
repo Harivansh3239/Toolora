@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Splitter | Toolora</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .splitter-box {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #111827;
+            border: 1px solid #29334a;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .splitter-box input {
+            display: block;
+            margin: 20px auto;
+            padding: 12px;
+            max-width: 100%;
+            color: white;
+        }
+
+        .splitter-box button {
+            padding: 13px 28px;
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #status {
+            color: #c4b5fd;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Toolora</h1>
+    <a href="pdf-tools.html">← Back to PDF Tools</a>
+</header>
+
+<div class="splitter-box">
+    <h1>PDF Splitter</h1>
+    <p>Extract selected pages from your PDF.</p>
+
+    <input type="file" id="pdfFile" accept=".pdf">
+
+    <input type="text" id="pageRange"
+    placeholder="Example: 1,3-5">
+
+    <button id="splitBtn">Split PDF</button>
+
+    <p id="status">Select a PDF and enter page numbers.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+
+<script>
+const fileInput = document.getElementById("pdfFile");
+const rangeInput = document.getElementById("pageRange");
+const splitBtn = document.getElementById("splitBtn");
+const status = document.getElementById("status");
+
+splitBtn.addEventListener("click", async () => {
+    try {
+        if (!fileInput.files.length) {
+            status.textContent = "Please select a PDF.";
+            return;
+        }
+
+        const file = fileInput.files[0];
+        const bytes = await file.arrayBuffer();
+        const pdf = await PDFLib.PDFDocument.load(bytes);
+
+        const totalPages = pdf.getPageCount();
+        const range = rangeInput.value.trim();
+
+        if (!range) {
+            status.textContent = "Enter page numbers.";
+            return;
+        }
+
+        const selectedPages = new Set();
+
+        for (const part of range.split(",")) {
+            const match = part.trim().match(/^(\d+)(?:-(\d+))?$/);
+
+            if (!match) {
+                throw new Error("Invalid page range.");
+            }
+
+            const start = Number(match[1]);
+            const end = Number(match[2] || match[1]);
+
+            if (start < 1 || end < start || end > totalPages) {
+                throw new Error("Page number is out of range.");
+            }
+
+            for (let i = start; i <= end; i++) {
+                selectedPages.add(i - 1);
+            }
+        }
+
+        status.textContent = "Splitting PDF...";
+
+        const newPdf = await PDFLib.PDFDocument.create();
+        const pages = await newPdf.copyPages(
+            pdf,
+            [...selectedPages].sort((a, b) => a - b)
+        );
+
+        pages.forEach(page => newPdf.addPage(page));
+
+        const output = await newPdf.save();
+        const blob = new Blob([output], {
+            type: "application/pdf"
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "Toolora-Split.pdf";
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        status.textContent = "PDF split successfully!";
+
+    } catch (error) {
+        status.textContent = error.message || "Something went wrong.";
+    }
+});
+</script>
+
+</body>
+</html>
